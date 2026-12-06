@@ -13,14 +13,14 @@ from scripture.scene import Scene
 from tests.gui_doubles import Footage
 
 
-class _FootageWithPictures(Footage):
+class _FootageWithFrames(Footage):
     def frame_at(self, _index):
         return np.zeros((120, 160, 3), dtype=np.uint8)
 
 
 @pytest.fixture
 def scene(window):
-    window.video = _FootageWithPictures(total_frames=1000)
+    window.video = _FootageWithFrames(total_frames=1000)
     window.splits = []
     window._rebuild_scenes()
     return window
